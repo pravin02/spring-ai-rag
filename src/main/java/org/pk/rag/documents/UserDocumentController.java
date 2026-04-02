@@ -1,8 +1,8 @@
 package org.pk.rag.documents;
 
 import org.springframework.web.bind.annotation.*;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/rag/documents")
@@ -15,12 +15,12 @@ public class UserDocumentController {
     }
 
     @GetMapping
-    public Flux<UserDocument> getUsers() {
+    public List<UserDocument> getDocuments() {
         return repository.findAll();
     }
 
     @PostMapping
-    public Mono<UserDocument> addUser(@RequestBody UserDocument document) {
+    public UserDocument addDocument(@RequestBody UserDocument document) {
         return repository.save(document);
     }
 
