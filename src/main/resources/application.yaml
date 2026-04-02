@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: spring-ai-rag
+    description: Spring AI RAG (Retrievable Augmentation Generation) application with mongbodb
+    version: 1.0.0
+
+info:
+  application:
+    name: ${spring.application.name}
+    description: ${spring.application.description}
+    version: ${spring.application.version}
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  info:
+    enabled: true
+  health:
+    enabled: true
+  java:
+    enabled: true
+  env:
+    enabled: true
+  endpoints:
+    exposure:
+      include: health,info,env,git
+
+springdoc:
+  swagger-ui:
+    enabled: false
