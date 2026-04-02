@@ -1,4 +1,8 @@
 spring:
+  ai:
+    vectorstore:
+      mongodb:
+        initializeSchema: true
   data:
     mongodb:
       uri: mongodb://localhost:27017/
